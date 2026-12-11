@@ -412,6 +412,10 @@ def unit_str(toks):
 def inline_codes(toks):
     return collections.Counter(t for k, t in toks if k == 'inline' and not KANA_TOGGLE.fullmatch(t))
 
+def printf_fields(toks):
+    """The %-fields of a unit in order, as text ('%d', '%s', '%m'; a lone '%' is not one)."""
+    return [t.decode('ascii', 'replace') for k, t in toks if k == 'inline' and t[:1] == b'%' and len(t) > 1]
+
 DROPPABLE = (0x02, 0x25)
 
 def check_unit(jp_toks, en):
@@ -436,6 +440,11 @@ def check_unit(jp_toks, en):
                 warns.append('dropped variable %s' % code_str(t))
         else:
             errs.append('missing code %s' % code_str(t))
+    # printf fields (%s %d %m ...) are filled by position: the English must keep the Japanese order
+    # (issue #3: "%d of %s" for the Japanese %s ... %d printed a pointer as a number and no goods name)
+    jf, ef = printf_fields(jp_toks), printf_fields(et)
+    if ef != jf[:len(ef)]:
+        errs.append('printf fields out of order: Japanese %s, English %s' % (' '.join(jf), ' '.join(ef)))
     if FULL_LATIN.search(en.decode('cp932', 'replace')):
         errs.append('full-width Latin/digits in English')
     return errs, warns, et
