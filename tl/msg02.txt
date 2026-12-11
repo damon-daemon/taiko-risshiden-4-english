@@ -217,9 +217,9 @@ The specialty of {02}{0B}d is %s. What will you buy?
 @107
 %s goes for %m. How many will you buy?
 @108
-%d of %s comes to %m. Buying?
+%s x%d comes to %m. Buying?
 @109
-%d of %s comes to %m. Will you buy?
+%s x%d comes to %m. Will you buy?
 @110
 Then how about %m?
 @111
@@ -259,9 +259,9 @@ Which goods will you sell?
 @129
 %s goes for %m. How many will you sell?
 @130
-%d of %s comes to %m. Selling?
+%s x%d comes to %m. Selling?
 @131
-%d of %s comes to %m. Will you sell?
+%s x%d comes to %m. Will you sell?
 @132
 Then how about %m?
 @133

@@ -19,10 +19,10 @@ anything inside a playthrough (money, stats, items, the cards your hero holds).
 ## PCSX2
 
 1. Find the game's CRC: in PCSX2 it is shown in the game's Properties (Summary) and in
-   the log when the game starts. For the English patch v0.9.2 it is `E1C36BA8`; every
+   the log when the game starts. For the English patch v0.9.3 it is `E1C36C28`; every
    release of the patch has a different CRC, the Japanese disc is `032DC710`.
 2. In PCSX2's `cheats` folder (Settings > Folders) create `SLPM-62105_<CRC>.pnach`
-   (e.g. `SLPM-62105_E1C36BA8.pnach`) and paste the blocks you want from below into it.
+   (e.g. `SLPM-62105_E1C36C28.pnach`) and paste the blocks you want from below into it.
 3. Enable cheats for the game (PCSX2 2.x: the game's Properties > Cheats, tick the ones
    you want) and start it.
 
